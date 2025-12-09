@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>CNJ 2025 – Plateforme Jeunes Négociateurs (v3)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #0f172a;
+      --accent: #22c55e;
+      --accent-soft: rgba(34,197,94,0.15);
+      --accent-strong: #4ade80;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(148,163,184,0.45);
+      --danger: #f97373;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #020617 0, #020617 40%, #000 100%);
+      color: var(--text);
+    }
+    .app { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
+    .brand h1 { margin: 0; font-size: 1.35rem; letter-spacing: .08em; text-transform: uppercase; }
+    .brand small { color: var(--muted); font-size: .8rem; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; margin-top: 6px; }
+    .badge span { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); }
+    .panel { background: rgba(15,23,42,0.95); border-radius: 16px; border: 1px solid var(--border); padding: 14px; box-shadow: 0 18px 40px rgba(15,23,42,0.9); }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .col { flex: 1 1 220px; min-width: 0; }
+    label { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); display: block; margin-bottom: 4px; }
+    input[type="text"], select, textarea { width: 100%; padding: 8px 10px; border-radius: 999px; border: 1px solid var(--border); background: rgba(15,23,42,0.96); color: var(--text); font-size: .9rem; }
+    textarea { border-radius: 12px; resize: vertical; min-height: 80px; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.5); font-size: .75rem; color: var(--muted); }
+    .chip-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent); }
+    .progress-bar { width: 100%; height: 8px; border-radius: 999px; background: rgba(15,23,42,0.8); overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-strong)); width: 0%; transition: width .3s ease; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; border-bottom: 1px solid rgba(148,163,184,0.4); }
+    .tab { padding: 7px 11px; border-radius: 999px 999px 0 0; border: 1px solid transparent; border-bottom: none; font-size: .83rem; cursor: pointer; color: var(--muted); }
+    .tab.active { background: var(--accent-soft); border-color: rgba(148,163,184,0.6); color: #bbf7d0; }
+    .tab-content { padding-top: 12px; }
+    h2 { font-size: 1.05rem; margin: 0 0 8px; }
+    h3 { font-size: .95rem; margin: 0 0 6px; }
+    p { font-size: .9rem; line-height: 1.5; margin: 4px 0; }
+    ul { padding-left: 18px; margin: 4px 0; }
+    li { margin-bottom: 3px; }
+    .section { margin-top: 8px; padding: 9px 11px; border-radius: 13px; background: rgba(15,23,42,0.97); border: 1px dashed rgba(148,163,184,0.6); }
+    .kpi-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 10px; }
+    .kpi { flex: 1 1 120px; min-width: 120px; border-radius: 11px; background: #020617; border: 1px solid rgba(148,163,184,0.6); padding: 7px 9px; }
+    .kpi-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+    .kpi-value { font-size: 1.02rem; font-weight: 600; }
+    .flashcards { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+    .flashcard { flex: 1 1 150px; min-height: 70px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.5); background: radial-gradient(circle at top left, rgba(34,197,94,0.16), rgba(15,23,42,0.98)); padding: 7px 9px; position: relative; cursor: pointer; }
+    .flashcard-front { font-weight: 500; }
+    .flashcard-back { font-size: .86rem; color: var(--muted); margin-top: 4px; display: none; }
+    .flashcard-tag { position: absolute; top: 5px; right: 7px; font-size: .7rem; color: var(--muted); text-transform: uppercase; }
+    .quiz-question { margin-top: 8px; padding: 7px 9px; border-radius: 11px; border: 1px solid rgba(148,163,184,0.6); background: rgba(15,23,42,0.97); }
+    .quiz-question p { margin-bottom: 3px; font-weight: 500; }
+    .quiz-option { display: flex; align-items: center; gap: 5px; margin: 2px 0; font-size: .88rem; }
+    .quiz-feedback { font-size: .8rem; margin-top: 3px; }
+    .quiz-feedback.ok { color: var(--accent-strong); }
+    .quiz-feedback.ko { color: var(--danger); }
+    button { border: none; border-radius: 999px; padding: 7px 14px; font-size: .85rem; cursor: pointer; background: var(--accent); color: #022c22; font-weight: 600; margin-top: 6px; }
+    button.secondary { background: rgba(15,23,42,0.97); color: var(--muted); border: 1px solid rgba(148,163,184,0.6); }
+    .coach-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .8rem; }
+    .coach-table th, .coach-table td { border: 1px solid rgba(148,163,184,0.5); padding: 5px 6px; text-align: left; }
+    .coach-table th { background: #020617; }
+    .tagline { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+    .errbar { display:none; background:#7f1d1d; color:#fecaca; padding:8px 12px; border:1px solid #fecaca; border-radius:8px; margin-bottom:10px; }
+    @media (max-width: 768px) { header { flex-direction: column; } }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div id="err" class="errbar"></div>
+  <header>
+    <div class="brand">
+      <h1>CNJ 2025 – Jeunes Négociateurs (v3)</h1>
+      <small>Appropriation du Livre Blanc, maîtrise des 5 recommandations, coaching intensif J-3 → Jour J</small>
+      <div class="badge"><span></span> 5 jeunes · 3 jours · 2 visios</div>
+    </div>
+    <div class="panel" style="min-width:260px; max-width:340px;">
+      <div class="row">
+        <div class="col">
+          <label for="learnerName">Jeune</label>
+          <input id="learnerName" type="text" placeholder="Prénom (ex : Awa)" />
+        </div>
+        <div class="col">
+          <label for="recSelect">Recommandation assignée</label>
+          <select id="recSelect">
+            <option value="guichets">#1 Guichets uniques territorialisés</option>
+            <option value="formation">#2 Parcours Formation–Insertion garantis</option>
+            <option value="quotas">#3 Quotas décisionnels jeunes 20 %</option>
+            <option value="fonds">#4 Fonds d’amorçage territorialisés</option>
+            <option value="label">#5 Label “Communes amies des jeunes”</option>
+          </select>
+        </div>
+      </div>
+      <div class="chips">
+        <div class="chip"><span class="chip-dot"></span> LB maîtrisé : <span id="lbStatus">0%</span></div>
+        <div class="chip"><span class="chip-dot"></span> Quiz négo : <span id="quizStatus">0%</span></div>
+        <div class="chip"><span class="chip-dot"></span> Confiance : <span id="confidenceStatus">–</span></div>
+      </div>
+      <div class="progress-bar"><div id="overallProgress" class="progress-fill"></div></div>
+      <p class="tagline">Objectif : au moins 80 % aux deux quiz + Plan Jour J rempli.</p>
+    </div>
+  </header>
+
+  <div class="panel">
+    <div class="tabs" id="tabs">
+      <div class="tab active" data-tab="parcours">Parcours J-3 → Jour J</div>
+      <div class="tab" data-tab="lb">Livre Blanc & Contexte</div>
+      <div class="tab" data-tab="fiche">Ma Recommandation</div>
+      <div class="tab" data-tab="kit">Kit de négociation</div>
+      <div class="tab" data-tab="exemples">Exemples inspirants</div>
+      <div class="tab" data-tab="plan">Plan de négociation</div>
+      <div class="tab" data-tab="quiz">Quiz & Flashcards</div>
+      <div class="tab" data-tab="coach">Dashboard formateur</div>
+    </div>
+    <div class="tab-content" id="tabContent"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  window.onerror = function (msg, url, line, col, err) {
+    var el = document.getElementById('err');
+    el.style.display = 'block';
+    el.textContent = "Erreur JS: " + msg + " (ligne " + line + ")";
+  };
+
+  var recommandations = {
+    guichets: {
+      titre: "#1 – Guichets uniques territorialisés",
+      intention: "Créer un guichet unique par territoire pour regrouper information, accompagnement, formalisation et financement, et réduire les blocages administratifs pour les jeunes.",
+      objectifs: ["Simplifier radicalement le parcours du jeune entrepreneur.","Réduire les délais administratifs et financiers.","Garantir une équité territoriale d’accès aux opportunités."],
+      problemes: ["Parcours du combattant administratif pour créer / formaliser une activité.","Multiplication d’interlocuteurs et procédures peu lisibles.","Délais et critères de financement décourageants, surtout hors capitale."],
+      leviers: ["Regrouper les services clés dans un dispositif unique par territoire.","Standardiser un parcours simple et accompagné pour les jeunes.","Mettre en place un pilotage multi-acteurs avec suivi des engagements."],
+      flashcards: [
+        {front:"Quel blocage principal les guichets uniques veulent-ils résoudre ?", back:"Le parcours du combattant administratif et la difficulté d’accès coordonné aux financements."},
+        {front:"Pourquoi « territorialisés » ?", back:"Pour que chaque territoire ait un point d’entrée clair pour ses jeunes, pas seulement la capitale."},
+        {front:"Intérêt pour un décideur ?", back:"Des résultats visibles auprès des jeunes (créations d’activités, emplois), avec une meilleure lisibilité politique."}
+      ],
+      quiz: [
+        {question:"En une phrase, comment présenter le guichet unique à un décideur occupé ?", options:["Un nouveau bâtiment administratif par département.","Un point d’entrée unique où les jeunes trouvent au même endroit information, accompagnement, formalisation et financement.","Un guichet de subventions sans conditions."], correct:1, feedbackOk:"Exact : tu mets l’accent sur la simplification du parcours du jeune.", feedbackKo:"Concentre-toi sur la simplification et la coordination, pas seulement sur l’infrastructure ou les subventions."},
+        {question:"Si on te dit : « On a déjà des structures pour accompagner les jeunes », tu réponds d’abord…", options:["Qu’il faut tout supprimer et recommencer.","Que les structures existent mais que leur dispersion rend le parcours difficile ; le guichet unique les coordonne.","Qu’il faut créer une nouvelle agence nationale."], correct:1, feedbackOk:"Oui : tu reconnais l’existant et tu montres que le problème est la dispersion.", feedbackKo:"Évite d’attaquer frontalement les structures existantes ou de proposer seulement de nouvelles couches."}
+      ]
+    },
+    formation: {
+      titre: "#2 – Parcours Formation–Insertion garantis",
+      intention: "Construire des parcours lisibles de l’orientation à l’insertion, reliés aux besoins réels de l’économie.",
+      objectifs: ["Réduire le décrochage entre formation et emploi / entrepreneuriat.","Responsabiliser les dispositifs sur les résultats d’insertion."],
+      problemes: ["Formations parfois déconnectées des besoins des territoires.","Peu de suivi après la formation, jeune souvent livré à lui-même."],
+      leviers: ["Parcours standardisés : orientation → formation → insertion → suivi.","Partenariats systématiques avec entreprises et collectivités."],
+      flashcards: [{front:"Un « parcours formation–insertion » signifie…", back:"Un chemin balisé de l’orientation jusqu’au suivi post-insertion, avec des étapes clairement définies."}],
+      quiz: [{question:"Quel angle est le plus fort dans ton pitch ?", options:["Augmenter seulement le nombre de formations.","Garantir un chemin complet vers l’insertion plutôt que des formations isolées.","Créer un nouveau diplôme spécifique."], correct:1, feedbackOk:"Oui : l’enjeu est le parcours et l’insertion, pas seulement le volume de formation.", feedbackKo:"Ne réduis pas la solution à une simple multiplication des formations."}]
+    },
+    quotas: {
+      titre: "#3 – Quotas décisionnels jeunes 20 %",
+      intention: "Assurer au moins 20 % de jeunes dans les instances de décision locales et nationales.",
+      objectifs: ["Reconnaître les jeunes comme co-décideurs.","Renouveler les idées et pratiques dans les conseils et comités."],
+      problemes: ["Sous-représentation massive des jeunes dans les lieux de décision.","Décalage entre priorités des jeunes et agendas institutionnels."],
+      leviers: ["Inscrire un quota minimal de jeunes dans les textes.","Prévoir des dispositifs de formation et mentorat pour les jeunes siégeant."],
+      flashcards: [{front:"Pourquoi les quotas renforcent les autres recommandations ?", back:"Parce que des jeunes siégeant peuvent défendre et suivre l’agenda du Livre Blanc dans la durée."}],
+      quiz: [{question:"Face à « les jeunes ne sont pas prêts », tu soulignes surtout…", options:["Qu’il faut attendre encore plusieurs années.","Qu’on peut associer les quotas à des dispositifs de formation et mentorat pour sécuriser la qualité des décisions.","Qu’il faut remplacer tous les élus par des jeunes."], correct:1, feedbackOk:"Exact : tu rassures sur la compétence sans renoncer à la représentation.", feedbackKo:"Évite l’opposition frontale jeunes / responsables actuels."}]
+    },
+    fonds: {
+      titre: "#4 – Fonds d’amorçage territorialisés",
+      intention: "Mettre en place des fonds d’amorçage pour les projets économiques des jeunes, gérés au plus près des territoires.",
+      objectifs: ["Donner aux jeunes la capacité de lancer leurs projets.","Adapter les critères aux réalités locales et sectorielles."],
+      problemes: ["Faible accès des jeunes au capital de départ.","Critères bancaires peu adaptés aux réalités des jeunes."],
+      leviers: ["Fonds gérés à l’échelle territoriale avec comités incluant des jeunes.","Instruments adaptés (subventions d’amorçage, avances remboursables…)."],
+      flashcards: [{front:"Différence avec un programme national classique ?", back:"Décisions plus proches du terrain, critères adaptés au contexte local et gouvernance plus ouverte aux jeunes."}],
+      quiz: [{question:"Quel message clé adresser à un décideur économique ?", options:["Les jeunes veulent de l’argent sans conditions.","Un fonds d’amorçage territorialisé transforme des idées en entreprises visibles dans son territoire.","Il faut supprimer les banques classiques."], correct:1, feedbackOk:"Oui : tu lies investissement ciblé et résultats concrets dans SON territoire.", feedbackKo:"Reste dans une logique de partenariat, pas de rupture totale."}]
+    },
+    label: {
+      titre: "#5 – Label “Communes amies des jeunes”",
+      intention: "Créer un label national qui reconnaît les communes investissant réellement dans la jeunesse.",
+      objectifs: ["Rendre visibles les communes exemplaires.","Inciter les autres communes à s’aligner sur des standards minimums."],
+      problemes: ["Difficulté à identifier les communes réellement engagées.","Peu de repères concrets pour une politique jeunesse de qualité."],
+      leviers: ["Définir un référentiel de critères pour le label.","Impliquer les jeunes dans l’évaluation des communes."],
+      flashcards: [{front:"Intérêt du label pour un maire ?", back:"Valoriser son engagement jeunesse, attirer des projets et renforcer la confiance des jeunes."}],
+      quiz: [{question:"Si un maire dit : « Un label, ça ne change rien »", options:["Qu’il a raison.","Qu’un label crédible peut attirer des partenaires, des projets et renforcer la confiance des jeunes envers la commune.","Qu’il faut le contraindre par la loi."], correct:1, feedbackOk:"Oui : tu relies le label à des avantages concrets pour la commune.", feedbackKo:"Reste sur les bénéfices concrets plutôt que sur la contrainte."}]
+    }
+  };
+
+  var lbResume = [
+    "Le Livre Blanc CNJ 2025 synthétise les consultations jeunesse menées dans tout le pays.",
+    "Il met en lumière trois nœuds principaux : l’insertion économique, la formation et la participation des jeunes aux décisions.",
+    "Les cinq recommandations priorisées forment un paquet cohérent si elles sont portées et négociées par les jeunes."
+  ];
+
+  var STORAGE_KEY = "cnj_plateforme_v3";
+
+  function loadState() { try { var raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : {}; } catch(e){ return {}; } }
+  function saveState(state) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){} }
+  function getCurrentKey() {
+    var name = document.getElementById("learnerName").value || "Jeune";
+    var rec = document.getElementById("recSelect").value;
+    return name + "::" + rec;
+  }
+  function getLearnerState() {
+    var st = loadState();
+    var key = getCurrentKey();
+    if (!st[key]) { st[key] = { lbScore:0, quizScore:0, confidence:null, plan:"", notes:"", exemple:"", updatedAt:new Date().toISOString() }; saveState(st); }
+    return { state: st, key: key };
+  }
+  function updateLearner(partial) {
+    var obj = getLearnerState(); var st = obj.state; var key = obj.key; var cur = st[key];
+    for (var k in partial) { if (Object.prototype.hasOwnProperty.call(partial, k)) cur[k] = partial[k]; }
+    cur.updatedAt = new Date().toISOString(); st[key] = cur; saveState(st); refreshStatusUI();
+  }
+  function refreshStatusUI() {
+    var s = getLearnerState().state[getCurrentKey()];
+    document.getElementById("lbStatus").textContent = (s.lbScore||0) + "%";
+    document.getElementById("quizStatus").textContent = (s.quizScore||0) + "%";
+    document.getElementById("confidenceStatus").textContent = s.confidence || "–";
+    document.getElementById("overallProgress").style.width = ((s.lbScore + s.quizScore)/2) + "%";
+  }
+
+  var tabContent = null;
+
+  function renderParcours() {
+    tabContent.innerHTML =
+      "<h2>Parcours intensif J-3 → Jour J</h2>" +
+      "<p>Objectif : arriver prêt(e) à la Convention, clair(e) sur le Livre Blanc, expert(e) de ta recommandation et à l’aise en négociation.</p>" +
+      '<div class="section"><h3>Vue d’ensemble</h3><ul>' +
+      "<li>J-3 – Visio : appropriation Livre Blanc, constats, 5 recommandations.</li>" +
+      "<li>J-2 – Coaching individuel : travail vertical sur TA recommandation (fiche + kit).</li>" +
+      "<li>J-1 – Visio : simulations de négociation, stratégies d’approche, Plan Jour J.</li>" +
+      "</ul></div>" +
+      '<div class="section"><h3>Checklist personnelle</h3><ul>' +
+      "<li>Je sais résumer le Livre Blanc en 60–90 s.</li>" +
+      "<li>Je peux expliquer clairement ma recommandation et pourquoi elle est prioritaire.</li>" +
+      "<li>Je connais au moins un exemple inspirant pour crédibiliser ma proposition.</li>" +
+      "<li>J’ai répété mon pitch au moins une fois.</li>" +
+      "<li>Mon Plan Jour J est rempli (cibles, demandes, lignes rouges).</li>" +
+      "</ul></div>";
+  }
+
+  function renderLB() {
+    var html = "<h2>Livre Blanc & Contexte</h2>";
+    html += "<p>Comprends le récit global: qui parle, de quoi et vers où on veut aller.</p>";
+    html += '<div class="kpi-row">' +
+      '<div class="kpi"><div class="kpi-label">Document</div><div class="kpi-value">Livre Blanc CNJ 2025</div></div>' +
+      '<div class="kpi"><div class="kpi-label">Recommandations</div><div class="kpi-value">5 priorités</div></div>' +
+      '<div class="kpi"><div class="kpi-label">Rôle</div><div class="kpi-value">Ambassadeur-négociateur</div></div>' +
+      "</div>";
+    html += '<div class="section"><h3>Résumé en 3 idées</h3><ul>';
+    for (var i = 0; i < lbResume.length; i++) html += "<li>" + lbResume[i] + "</li>";
+    html += "</ul></div>";
+    html += '<div class="section"><h3>Mini-quiz (3 questions)</h3>' +
+      '<div class="quiz-question"><p>1. Rôle principal du Livre Blanc pendant la Convention ?</p>' +
+      '<div class="quiz-option"><input type="radio" name="lbq1" value="0" /> Un document parmi d’autres.</div>' +
+      '<div class="quiz-option"><input type="radio" name="lbq1" value="1" /> Base commune de diagnostic + solutions pour aligner jeunes et décideurs.</div>' +
+      '<div class="quiz-option"><input type="radio" name="lbq1" value="2" /> Un simple rapport administratif.</div>' +
+      '<div id="lbq1fb" class="quiz-feedback"></div></div>' +
+      '<div class="quiz-question"><p>2. Pourquoi prioriser 5 recommandations ?</p>' +
+      '<div class="quiz-option"><input type="radio" name="lbq2" value="0" /> Parce qu’elles sont faciles politiquement.</div>' +
+      '<div class="quiz-option"><input type="radio" name="lbq2" value="1" /> Parce qu’elles offrent un paquet cohérent face aux blocages majeurs.</div>' +
+      '<div class="quiz-option"><input type="radio" name="lbq2" value="2" /> Parce qu’elles remplacent tout le reste.</div>' +
+      '<div id="lbq2fb" class="quiz-feedback"></div></div>' +
+      '<div class="quiz-question"><p>3. Ton rôle comme délégué(e) ?</p>' +
+      '<div class="quiz-option"><input type="radio" name="lbq3" value="0" /> Lire et rester en retrait.</div>' +
+      '<div class="quiz-option"><input type="radio" name="lbq3" value="1" /> Porter ces recommandations et négocier des engagements concrets.</div>' +
+      '<div class="quiz-option"><input type="radio" name="lbq3" value="2" /> Critiquer les autres jeunes.</div>' +
+      '<div id="lbq3fb" class="quiz-feedback"></div></div>' +
+      '<button id="btnLbQuiz">Valider le mini-quiz</button></div>';
+    tabContent.innerHTML = html;
+    document.getElementById("btnLbQuiz").onclick = function () {
+      var score = 0, answers = [1,1,1];
+      for (var i=1;i<=3;i++) {
+        var chosen = document.querySelector('input[name="lbq'+i+'"]:checked');
+        var fb = document.getElementById('lbq'+i+'fb');
+        if (!chosen) { fb.textContent = "Choisis une réponse."; fb.className="quiz-feedback ko"; continue; }
+        var v = parseInt(chosen.value,10);
+        if (v===answers[i-1]) { score++; fb.textContent="✔ Bonne réponse."; fb.className="quiz-feedback ok"; }
+        else { fb.textContent="✘ Mauvaise réponse."; fb.className="quiz-feedback ko"; }
+      }
+      updateLearner({ lbScore: Math.round((score/3)*100) });
+    };
+  }
+
+  function renderFiche() {
+    var recId = document.getElementById("recSelect").value;
+    var rec = recommandations[recId];
+    var html = "<h2>Ma recommandation – " + rec.titre + "</h2>";
+    html += "<p><strong>Intention :</strong> " + rec.intention + "</p>";
+    html += '<div class="section"><h3>Objectifs principaux</h3><ul>' + rec.objectifs.map(x=>"<li>"+x+"</li>").join("") + "</ul></div>";
+    html += '<div class="section"><h3>Problèmes ciblés</h3><ul>' + rec.problemes.map(x=>"<li>"+x+"</li>").join("") + "</ul></div>";
+    html += '<div class="section"><h3>Leviers d’action</h3><ul>' + rec.leviers.map(x=>"<li>"+x+"</li>").join("") + "</ul></div>";
+    html += '<div class="section"><h3>À faire dans ta fiche plaidoyer</h3><ul>' +
+            '<li>Repérer dans la fiche les phrases qui confirment ces objectifs et leviers.</li>' +
+            '<li>Surligner les éléments chiffrés importants (coûts, bénéficiaires, délais…).</li>' +
+            '<li>Écrire ton triangle <strong>Problème → Solution → Impact</strong> dans un carnet ou un document.</li>' +
+            "</ul></div>";
+    tabContent.innerHTML = html;
+  }
+
+  function renderKit() {
+    var recId = document.getElementById("recSelect").value;
+    var rec = recommandations[recId];
+    var current = getLearnerState().state[getCurrentKey()];
+    var html = "<h2>Kit de négociation – " + rec.titre + "</h2>";
+    html += "<p>Appuie-toi sur le kit correspondant (pitch 60 s, argumentaire, FAQ, scénarios) pour construire ta propre livraison.</p>";
+    html += '<div class="section"><h3>1. Mon pitch 60 secondes</h3><ul>' +
+            "<li>Lire le pitch officiel du kit.</li>" +
+            "<li>Le réécrire avec tes mots : accroche → problème → solution → engagement demandé.</li>" +
+            "<li>Enregistrer une version audio de 45–60 s.</li>" +
+            "</ul></div>";
+    html += '<div class="section"><h3>2. Objections & contre-arguments</h3>' +
+            "<p>Liste 2–3 objections probables + tes réponses.</p>" +
+            '<textarea id="notesObjections" placeholder="Ex : « C’est trop cher » → coût de l’inaction, retour attendu…"></textarea>' +
+            '<button class="secondary" id="btnSaveNotes">Enregistrer mes notes</button>' +
+            "</div>";
+    tabContent.innerHTML = html;
+    document.getElementById("notesObjections").value = current.notes || "";
+    document.getElementById("btnSaveNotes").onclick = function(){ updateLearner({ notes: document.getElementById("notesObjections").value }); };
+  }
+
+  function renderExemples() {
+    var current = getLearnerState().state[getCurrentKey()];
+    var html = "<h2>Exemples inspirants</h2>";
+    html += "<p>Choisis un cas du doc « LISTE EXEMPLES INSPIRANTS » et prépare un récit de 30–40 s.</p>";
+    html += '<div class="section"><h3>Canevas</h3><ul>' +
+            "<li>Pays / ville / acteur.</li><li>Ce qui a été mis en place.</li>" +
+            "<li>Ce que cela a changé pour les jeunes.</li><li>Ce que tu en retiens pour ta reco.</li>" +
+            "</ul></div>";
+    html += '<div class="section"><h3>Mon exemple principal</h3>' +
+            '<textarea id="exempleTexte" placeholder="Rédige ici ton exemple clé."></textarea>' +
+            '<button class="secondary" id="btnSaveExemple">Enregistrer mon exemple</button></div>';
+    tabContent.innerHTML = html;
+    document.getElementById("exempleTexte").value = current.exemple || "";
+    document.getElementById("btnSaveExemple").onclick = function(){ updateLearner({ exemple: document.getElementById("exempleTexte").value }); };
+  }
+
+  function renderPlan() {
+    var current = getLearnerState().state[getCurrentKey()];
+    var html = "<h2>Plan de négociation – Jour J</h2>";
+    html += "<p>Prépare ta journée (cibles, demandes, moments, lignes rouges) à partir du plan stratégique.</p>";
+    html += '<div class="section"><h3>Canevas</h3><ul>' +
+            "<li>3 cibles prioritaires (Ministres, Maires, bailleurs…)</li>" +
+            "<li>Pour chaque cible : engagement précis attendu (pilote, calendrier, comité…)</li>" +
+            "<li>Moments clés : quand les approcher durant la Convention</li>" +
+            "<li>Lignes rouges : ce qui viderait la reco de sa substance</li>" +
+            "</ul></div>";
+    html += '<div class="section"><h3>Mon plan personnel</h3>' +
+            '<textarea id="planTextarea" placeholder="Décris ici ton plan détaillé pour le Jour J."></textarea>' +
+            '<button id="btnSavePlan">Enregistrer mon plan</button></div>';
+    tabContent.innerHTML = html;
+    document.getElementById("planTextarea").value = current.plan || "";
+    document.getElementById("btnSavePlan").onclick = function(){ updateLearner({ plan: document.getElementById("planTextarea").value }); };
+  }
+
+  function renderQuiz() {
+    var recId = document.getElementById("recSelect").value;
+    var rec = recommandations[recId];
+    var current = getLearnerState().state[getCurrentKey()];
+    var html = "<h2>Quiz & Flashcards – " + rec.titre + "</h2><p>Vérifie ta maîtrise.</p>";
+    html += '<div class="section"><h3>Flashcards</h3><p>Clique pour afficher la réponse.</p><div class="flashcards">';
+    for (var i=0;i<rec.flashcards.length;i++) {
+      var c = rec.flashcards[i];
+      html += '<div class="flashcard" data-card="'+i+'"><div class="flashcard-tag">Q/R</div><div class="flashcard-front">'+c.front+'</div><div class="flashcard-back">'+c.back+'</div></div>';
+    }
+    html += '</div></div>';
+    html += '<div class="section"><h3>Quiz négociation</h3>';
+    for (var qi=0; qi<rec.quiz.length; qi++) {
+      var q = rec.quiz[qi];
+      html += '<div class="quiz-question"><p>'+(qi+1)+'. '+q.question+'</p>';
+      for (var oi=0; oi<q.options.length; oi++) {
+        html += '<label class="quiz-option"><input type="radio" name="q'+qi+'" value="'+oi+'" /> '+q.options[oi]+'</label>';
+      }
+      html += '<div id="q'+qi+'fb" class="quiz-feedback"></div></div>';
+    }
+    html += '<button id="btnQuiz">Valider le quiz</button></div>';
+    html += '<div class="section"><h3>Auto-évaluation</h3><p>Note ta confiance (0–5).</p>' +
+            '<input id="confidenceInput" type="text" placeholder="Ex : 3,5 / 5" />' +
+            '<button class="secondary" id="btnSaveConfidence">Enregistrer</button></div>';
+    tabContent.innerHTML = html;
+
+    var cards = document.querySelectorAll(".flashcard");
+    for (var j=0;j<cards.length;j++) {
+      cards[j].addEventListener("click", function(){
+        var back = this.querySelector(".flashcard-back");
+        back.style.display = (back.style.display==="block") ? "none" : "block";
+      });
+    }
+    document.getElementById("btnQuiz").onclick = function(){
+      var score = 0;
+      for (var k=0;k<rec.quiz.length;k++) {
+        var chosen = document.querySelector('input[name="q'+k+'"]:checked');
+        var fb = document.getElementById('q'+k+'fb');
+        if (!chosen) { fb.textContent="Choisis une réponse."; fb.className="quiz-feedback ko"; continue; }
+        var val = parseInt(chosen.value,10);
+        if (val===rec.quiz[k].correct) { score++; fb.textContent=rec.quiz[k].feedbackOk; fb.className="quiz-feedback ok"; }
+        else { fb.textContent=rec.quiz[k].feedbackKo; fb.className="quiz-feedback ko"; }
+      }
+      updateLearner({ quizScore: Math.round((score/(rec.quiz.length||1))*100) });
+    };
+    document.getElementById("confidenceInput").value = current.confidence || "";
+    document.getElementById("btnSaveConfidence").onclick = function(){ updateLearner({ confidence: document.getElementById("confidenceInput").value || null }); };
+  }
+
+  function renderCoach() {
+    var st = loadState();
+    var html = "<h2>Dashboard formateur</h2><p>Vue d’ensemble des jeunes ayant utilisé cette plateforme sur cet appareil.</p>";
+    html += '<div class="section"><table class="coach-table"><thead><tr><th>Jeune</th><th>Recommandation</th><th>LB</th><th>Quiz négo</th><th>Confiance</th><th>Dernière MAJ</th></tr></thead><tbody>';
+    var has = false;
+    for (var key in st) if (Object.prototype.hasOwnProperty.call(st,key)) {
+      has = true;
+      var parts = key.split("::"); var name = parts[0]; var rid = parts[1];
+      var rec = recommandations[rid]; var titre = rec ? rec.titre : rid;
+      var s = st[key];
+      html += "<tr><td>"+name+"</td><td>"+titre+"</td><td>"+(s.lbScore||0)+"%</td><td>"+(s.quizScore||0)+"%</td><td>"+(s.confidence||"–")+"</td><td>"+(s.updatedAt?new Date(s.updatedAt).toLocaleString():"")+"</td></tr>";
+    }
+    if (!has) html += '<tr><td colspan="6">Aucune donnée sur cet appareil.</td></tr>';
+    html += "</tbody></table><p style='font-size:.8rem; color:var(--muted); margin-top:4px;'>Données stockées en local (localStorage). Pour un suivi multi-appareils, connecter plus tard à un fichier en ligne.</p></div>";
+    tabContent.innerHTML = html;
+  }
+
+  function renderTab(id) {
+    if (id === "parcours") return renderParcours();
+    if (id === "lb") return renderLB();
+    if (id === "fiche") return renderFiche();
+    if (id === "kit") return renderKit();
+    if (id === "exemples") return renderExemples();
+    if (id === "plan") return renderPlan();
+    if (id === "quiz") return renderQuiz();
+    if (id === "coach") return renderCoach();
+  }
+
+  function initTabs() {
+    var tabs = document.getElementById("tabs");
+    tabs.addEventListener("click", function (e) {
+      var target = e.target;
+      while (target && !target.classList.contains("tab")) target = target.parentNode;
+      if (!target) return;
+      var all = tabs.querySelectorAll(".tab");
+      for (var i=0;i<all.length;i++) all[i].classList.remove("active");
+      target.classList.add("active");
+      var id = target.getAttribute("data-tab");
+      renderTab(id);
+    });
+  }
+
+  function init() {
+    tabContent = document.getElementById("tabContent");
+    initTabs();
+    refreshStatusUI();
+    renderParcours();
+    document.getElementById("recSelect").addEventListener("change", function () {
+      refreshStatusUI();
+      var active = document.querySelector(".tab.active");
+      if (active) renderTab(active.getAttribute("data-tab"));
+    });
+    document.getElementById("learnerName").addEventListener("blur", refreshStatusUI);
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
